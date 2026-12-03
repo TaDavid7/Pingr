@@ -244,12 +244,14 @@ migrations and Hibernate validates the schema against the entities, so a passing
 means the migrations and the entities agree. The external APIs and Discord are stubs,
 so no test needs a key or network access.
 
-## Deployment
+## CI and deployment
 
 GitHub Actions runs the tests and a JaCoCo coverage gate on every push and pull request.
-On `main` it then builds the Docker image and pushes it to Amazon ECR. It authenticates
-with GitHub OIDC, so no AWS keys are stored. The app runs on AWS App Runner with RDS
-PostgreSQL, and its secrets come from SSM Parameter Store.
+
+Pingr runs locally with Docker Compose. It reads all configuration from environment
+variables and ships as a single Docker image, so it can run on any container host with a
+PostgreSQL database. An earlier version ran on AWS App Runner with RDS PostgreSQL, with
+images pushed from CI through GitHub OIDC. It was taken down to avoid hosting costs.
 
 ---
 
