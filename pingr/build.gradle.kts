@@ -15,6 +15,10 @@ java {
 
 repositories { mavenCentral() }
 
+// Boot 3.5.5 pins Testcontainers 1.21.3, which speaks Docker API 1.32. Docker Engine 29
+// (GitHub's Ubuntu 26.04 runners, recent Docker Desktop) refuses anything below 1.40.
+extra["testcontainers.version"] = "1.21.4"
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
