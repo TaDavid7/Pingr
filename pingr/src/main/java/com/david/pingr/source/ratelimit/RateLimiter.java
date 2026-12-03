@@ -17,7 +17,7 @@ import java.util.Deque;
  *
  * This counts one instance's requests, from its last start. Several instances, or a
  * restart, each get the full allowance; a limit shared between instances needs shared
- * state (the Redis item in plan.md).
+ * state (the Redis item under "Future improvements" in the README).
  */
 public final class RateLimiter {
 
