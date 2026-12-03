@@ -61,8 +61,8 @@ starting; a missing one turns off only the feature that needs it.
 ### 1. Clone
 
 ```bash
-git clone https://github.com/TaDavid7/notification_hub.git
-cd notification_hub/pingr
+git clone https://github.com/TaDavid7/Pingr.git
+cd Pingr/pingr
 ```
 
 ### 2. Create the Discord application
