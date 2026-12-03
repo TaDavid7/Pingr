@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -33,7 +33,7 @@ jobs:
 
       - name: Upload test & coverage reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-and-coverage-reports
           path: |
@@ -54,16 +54,15 @@ jobs:
 
     env:
       AWS_REGION: us-east-1
-      # Must exist in ECR, and the push role's policy must allow it - see "Renamed to
-      # Pingr" in plan.md. Until then this job fails at the push; tests are unaffected.
-      ECR_REPOSITORY: pingr
+      # The ECR repo keeps its name from before the rename to Pingr
+      ECR_REPOSITORY: notification-hub
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Assume AWS role via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::906048429586:role/GitHubActionsECRPushRole
           aws-region: ${{ env.AWS_REGION }}
